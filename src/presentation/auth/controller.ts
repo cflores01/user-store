@@ -45,8 +45,14 @@ export class AuthController {
         }
     }
 
-    validateEmail = ( req: Request, res: Response) => { 
-        res.json('Validate Email endpoint');
+    validateEmail = async( req: Request, res: Response) => { 
+        const { token } = req.params;
+        try{
+            await this.authService.validateEmail( token );
+            res.json( 'Email validated successfully' );
+        }catch( err ){
+            return this.handleError(err, res)
+        }
     }
 
 }

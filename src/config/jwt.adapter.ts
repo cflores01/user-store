@@ -16,7 +16,11 @@ export class JwtAdapter {
     }
 
     static verifyToken( token: string ) {
-        throw new Error("Method not implemented.");
-        return;
+        return new Promise( ( resolve ) => {
+            jwt.verify( token, JWT_SECRET, ( err, decoded ) => {
+                if( err ) return resolve( null );
+                resolve( decoded );
+            });
+        });
     }
 }
